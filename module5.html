@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+  <link rel="stylesheet" href="style.css">
+<head>
+<title>Risk Scoring and Decision Support</title>
+</head>
+
+<body>
+<h1 align = "center"><b>AI-Based Fake Identity and Document Screening</b></h1>
+
+<form>
+
+<fieldset>
+<legend align = "center">Module 5: Risk Scoring and Decision Support</legend>
+
+<h3>RESULTS FROM EARLIER MODULES (0-100)</h3>
+
+<label for="valrisk">Validation Risk (Module 2):</label>
+<input type="number" id="valrisk" min="0" max="100">
+
+<br><br>
+
+<label for="tamper">Tamper Score (Module 3):</label>
+<input type="number" id="tamper" min="0" max="100">
+
+<br><br>
+
+<label for="facematch">Face Match Score (Module 4):</label>
+<input type="number" id="facematch" min="0" max="100">
+
+<br><br>
+
+<h3>WEIGHTS AND LIMITS</h3>
+
+<label for="w1">w1 (Validation):</label>
+<input type="number" id="w1" class="small" value="0.30" min="0" max="1" step="0.05">
+
+<label for="w2">w2 (Tamper):</label>
+<input type="number" id="w2" class="small" value="0.30" min="0" max="1" step="0.05">
+
+<label for="w3">w3 (Face):</label>
+<input type="number" id="w3" class="small" value="0.40" min="0" max="1" step="0.05">
+
+<br><br>
+
+<label for="medlimit">MEDIUM_LIMIT:</label>
+<input type="number" id="medlimit" class="small" value="0.40" min="0" max="1" step="0.05">
+
+<label for="highlimit">HIGH_LIMIT:</label>
+<input type="number" id="highlimit" class="small" value="0.70" min="0" max="1" step="0.05">
+
+<br><br>
+
+<button type="button" onclick="loadSample()">Load Sample</button>
+
+<button type="button" onclick="calculateRisk()">Calculate Risk</button>
+
+<button type="reset" onclick="clearResult()">Clear</button>
+
+<br>
+
+<h3>RISK RESULT</h3>
+
+<label for="riskscore">Risk Score (0 to 1):</label>
+<input type="text" id="riskscore" class="small" readonly>
+
+<br><br>
+
+<label for="risklevel">Risk Level:</label>
+<input type="text" id="risklevel" class="small" readonly>
+
+<br><br>
+
+<label for="recommend">Recommendation:</label>
+<input type="text" id="recommend" readonly>
+
+<div id="alertbox"></div>
+
+<h3>OFFICER DECISION</h3>
+
+<label for="officer">Officer Name / ID:</label>
+<input type="text" id="officer">
+
+<br><br>
+
+<label for="decision">Final Decision:</label>
+<select id="decision">
+<option value="">-- Select --</option>
+<option>Clear passenger</option>
+<option>Secondary inspection</option>
+<option>Hold passenger for inspection</option>
+</select>
+
+<br><br>
+
+<label for="notes">Officer Notes:</label>
+<br>
+<textarea id="notes" rows="3"></textarea>
+
+<br><br>
+
+<button type="button" onclick="recordDecision()">Record Decision</button>
+
+<br>
+
+<h3>DECISION LOG</h3>
+
+<ul id="log"></ul>
+
+</fieldset>
+
+</form>
+
+<script>
+
+function loadSample() {
+  document.getElementById("valrisk").value = 50;
+  document.getElementById("tamper").value = 53;
+  document.getElementById("facematch").value = 58;
+  document.getElementById("w1").value = 0.30;
+  document.getElementById("w2").value = 0.30;
+  document.getElementById("w3").value = 0.40;
+  document.getElementById("medlimit").value = 0.40;
+  document.getElementById("highlimit").value = 0.70;
+  document.getElementById("officer").value = "OFFICER 1024";
+  clearOutput();
+}
+
+function calculateRisk() {
+  var valRisk = document.getElementById("valrisk").value;
+  var tamper = document.getElementById("tamper").value;
+  var faceMatch = document.getElementById("facematch").value;
+
+  if (valRisk === "" || tamper === "" || faceMatch === "") {
+    alert("Please enter the validation risk, tamper score and face match score.");
+    return;
+  }
+
+  valRisk = Number(valRisk) / 100;
+  tamper = Number(tamper) / 100;
+  faceMatch = Number(faceMatch) / 100;
+
+  var w1 = Number(document.getElementById("w1").value);
+  var w2 = Number(document.getElementById("w2").value);
+  var w3 = Number(document.getElementById("w3").value);
+  var medLimit = Number(document.getElementById("medlimit").value);
+  var highLimit = Number(document.getElementById("highlimit").value);
+
+  var riskScore = w1 * valRisk + w2 * tamper + w3 * (1 - faceMatch);
+
+  var level, recommendation;
+  var box = document.getElementById("alertbox");
+  var levelBox = document.getElementById("risklevel");
+
+  if (riskScore >= highLimit) {
+    level = "HIGH";
+    recommendation = "HOLD passenger for inspection";
+    box.textContent = "ALERT: Officer - HOLD passenger for inspection";
+    box.style.display = "block";
+    document.getElementById("decision").value = "Hold passenger for inspection";
+  } else if (riskScore >= medLimit) {
+    level = "MEDIUM";
+    recommendation = "Secondary inspection";
+    box.style.display = "none";
+    document.getElementById("decision").value = "Secondary inspection";
+  } else {
+    level = "LOW";
+    recommendation = "Clearance";
+    box.style.display = "none";
+    document.getElementById("decision").value = "Clear passenger";
+  }
+
+  document.getElementById("riskscore").value = riskScore.toFixed(2);
+  levelBox.value = level;
+  levelBox.className = "small level" + level;
+  document.getElementById("recommend").value = recommendation;
+
+  if (Math.abs(w1 + w2 + w3 - 1) > 0.001) {
+    alert("Note: the weights w1, w2 and w3 do not add up to 1.");
+  }
+}
+
+function recordDecision() {
+  var officer = document.getElementById("officer").value.trim();
+  var decision = document.getElementById("decision").value;
+  var notes = document.getElementById("notes").value.trim();
+  var score = document.getElementById("riskscore").value;
+  var level = document.getElementById("risklevel").value;
+
+  if (score === "") {
+    alert("Please calculate the risk first.");
+    return;
+  }
+  if (officer === "" || decision === "") {
+    alert("Please enter the officer name and select a final decision.");
+    return;
+  }
+
+  var li = document.createElement("li");
+  li.textContent = new Date().toLocaleString() + " | " + officer +
+    " | Risk " + score + " (" + level + ") | Decision: " + decision +
+    (notes ? " | Notes: " + notes : "");
+  document.getElementById("log").appendChild(li);
+  document.getElementById("notes").value = "";
+}
+
+function clearOutput() {
+  document.getElementById("riskscore").value = "";
+  document.getElementById("risklevel").value = "";
+  document.getElementById("risklevel").className = "small";
+  document.getElementById("recommend").value = "";
+  document.getElementById("alertbox").style.display = "none";
+  document.getElementById("decision").value = "";
+}
+
+function clearResult() {
+  clearOutput();
+  document.getElementById("log").innerHTML = "";
+}
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,257 @@
+body {
+  background-color: #00A5E3;
+  font-family: Arial, sans-serif;
+  color: #1a1a1a;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #ffffff;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+fieldset {
+  background-color: #CFF800;
+  border: 2px solid #1a1a1a;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+legend {
+  background-color: #00A5E3;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+h3 {
+  border-bottom: 2px solid #00A5E3;
+  padding-bottom: 4px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+  background-color: #ffffff;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  padding: 6px;
+  width: 250px;
+}
+
+input[type="radio"] {
+  margin-left: 10px;
+}
+
+button {
+  background-color: #00A5E3;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1a1a1a;
+  color: #CFF800;
+}
+
+#mrz1,
+#mrz2 {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Courier New", monospace;
+  letter-spacing: 1px;
+}
+
+#status {
+  font-weight: bold;
+  text-align: center;
+  background-color: #1a1a1a;
+  color: #CFF800;
+  border: 1px solid #1a1a1a;
+}
+
+#flags {
+  background-color: #ffffff;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  padding: 10px 10px 10px 30px;
+  margin-top: 6px;
+  min-height: 20px;
+}
+
+#flags li {
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+#preview {
+  display: none;
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  border: 2px solid #1a1a1a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#preview img {
+  display: block;
+  width: 100%;
+}
+
+.region {
+  display: none;
+  position: absolute;
+  border: 3px solid #e60000;
+  background-color: rgba(230, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+#photoBox { left: 4%;  top: 25%; width: 28%; height: 50%; }
+#textBox  { left: 36%; top: 25%; width: 60%; height: 40%; }
+#stampBox { left: 60%; top: 68%; width: 30%; height: 28%; }
+
+#photoScore,
+#textScore,
+#stampScore,
+#metaScore,
+#tamperScore {
+  text-align: center;
+  font-weight: bold;
+  width: 100px;
+}
+
+#video {
+  display: none;
+  width: 100%;
+  max-width: 320px;
+  border: 2px solid #1a1a1a;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+#faces {
+  display: flex;
+  gap: 15px;
+}
+
+.facebox {
+  flex: 1;
+  text-align: center;
+}
+
+.facebox p {
+  font-weight: bold;
+  margin: 0 0 6px 0;
+}
+
+.imgwrap {
+  position: relative;
+  background-color: #ffffff;
+  border: 2px solid #1a1a1a;
+  border-radius: 6px;
+  min-height: 150px;
+  overflow: hidden;
+}
+
+.imgwrap img {
+  display: block;
+  width: 100%;
+}
+
+.imgwrap img:not([src]) {
+  visibility: hidden;
+}
+
+.facerect {
+  display: none;
+  position: absolute;
+  border: 3px dashed #00A5E3;
+  box-sizing: border-box;
+}
+
+#score {
+  text-align: center;
+  font-weight: bold;
+  width: 100px;
+}
+
+input.small {
+  width: 70px;
+  text-align: center;
+}
+
+#riskscore,
+#risklevel {
+  font-weight: bold;
+}
+
+#risklevel.levelHIGH {
+  background-color: #e60000;
+  color: #ffffff;
+}
+
+#risklevel.levelMEDIUM {
+  background-color: #1a1a1a;
+  color: #CFF800;
+}
+
+#risklevel.levelLOW {
+  background-color: #00A5E3;
+  color: #ffffff;
+}
+
+#recommend {
+  font-weight: bold;
+}
+
+#alertbox {
+  display: none;
+  margin-top: 12px;
+  padding: 10px;
+  background-color: #e60000;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  border: 2px solid #1a1a1a;
+  border-radius: 6px;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  padding: 6px;
+  font-family: Arial, sans-serif;
+}
+
+#log {
+  background-color: #ffffff;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  padding: 10px 10px 10px 30px;
+  min-height: 20px;
+  font-size: 14px;
+}
+
+#log li {
+  margin-bottom: 6px;
+}
